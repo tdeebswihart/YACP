@@ -351,7 +351,10 @@ image before writing the inactive OTA partition, and restarts only after a succe
 
 ## Build
 
-PlatformIO is the source of truth:
+PlatformIO is the source of truth. With Nix, `nix develop` (or direnv with `use flake`) provides
+Python, uv, cairo and freetype, syncs the Python tooling from `pyproject.toml`, and sets up
+PlatformIO's toolchain on first entry. Without Nix: `uv sync`, `scripts/setup_pio_penv.sh` once, and
+the cairo and freetype system libraries.
 
 ```sh
 pio run -e tiny -e xlarge

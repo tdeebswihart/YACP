@@ -1,0 +1,36 @@
+[project]
+name = "yacp-build"
+version = "0.0.0"
+description = "Host tooling needed to build YACP firmware with PlatformIO"
+requires-python = ">=3.13"
+dependencies = [
+    # pioarduino fork of PlatformIO Core, pinned as in CI.
+    "pioarduino-core @ https://github.com/pioarduino/platformio-core/archive/refs/tags/v6.1.19.zip",
+    # Builder dependencies used by the pioarduino platform scripts.
+    "littlefs-python>=0.16.0",
+    "fatfs-ng>=0.1.14",
+    "pyyaml>=6.0.3",
+    "rich-click>=1.8.6",
+    "zopfli>=0.2.2",
+    "intelhex>=2.3.0",
+    "rich>=14.0.0",
+    "urllib3<2",
+    "cryptography>=45.0.3",
+    "certifi>=2025.8.3",
+    "ecdsa>=0.19.1",
+    "bitstring>=4.3.1",
+    "reedsolo>=1.5.3,<1.8",
+    "esp-idf-size>=2.0.0",
+    "esp-coredump>=1.14.0",
+    # Pre-build scripts (scripts/requirements.txt, lib/EpdFont/scripts/requirements.txt).
+    "pillow>=12.2.0",
+    "cairosvg>=2.9.0",
+    "matplotlib>=3.10.9",
+    "pyserial>=3.5",
+    "colorama>=0.4.6",
+    "fonttools>=4.62.1",
+    "freetype-py>=2.5.1",
+]
+
+[tool.uv]
+package = false
